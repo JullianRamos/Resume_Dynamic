@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-body: #f3f4f6;
+    --bg-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --border-subtle: rgba(148, 163, 184, 0.35);
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --accent-strong: #1d4ed8;
+    --danger: #b91c1c;
+    --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.12);
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #e5edff 0, #f3f4f6 50%, #eef2ff 100%);
+    color: var(--text-main);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 1024px;
+    margin: 0 auto 3rem;
+}
+
+.site-header {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(209, 213, 219, 0.9);
+    margin-bottom: 2.2rem;
+}
+
+.site-header .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 92%;
+}
+
+.site-header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+}
+
+.site-header .tagline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.site-header .tagline {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.site-header .btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.8rem;
+    gap: 0.4rem;
+}
+
+.site-header .btn:hover {
+    border-color: rgba(56, 189, 248, 0.7);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+
+.card {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.6rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+}
+
+.card h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent-strong);
+}
+
+.card p,
+.card li {
+    color: var(--text-main);
+    font-size: 0.93rem;
+}
+
+.card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+}
+
+.card li + li {
+    margin-top: 0.35rem;
+}
+
+.card li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.55rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+
+.project {
+    padding: 0.85rem 0.95rem;
+    border-radius: 12px;
+    border: 1px solid rgba(209, 213, 219, 0.9);
+    background: #f9fafb;
+}
+
+.project + .project {
+    margin-top: 0.65rem;
+}
+
+.project h3 {
+    margin-bottom: 0.25rem;
+    font-size: 0.98rem;
+}
+
+.project p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.media {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.media img,
+.thumb {
+    max-width: 160px;
+    border-radius: 999px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 10px 25px rgba(148, 163, 184, 0.45);
+}
+
+.site-footer {
+    text-align: center;
+    padding: 1.5rem 0 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(209, 213, 219, 0.9);
+    background: #ffffff;
+}
+
+.site-footer span {
+    color: var(--accent);
+}
+
+.auth-container {
+    max-width: 420px;
+    margin: 4rem auto 0;
+    padding: 1.75rem 1.8rem 1.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+}
+
+.auth-container h1 {
+    margin-bottom: 0.6rem;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.auth-container label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="password"],
+textarea,
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #0b1120;
+    border: none;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.3rem;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+.error {
+    color: var(--danger);
+    margin-bottom: 0.5rem;
+    font-size: 0.86rem;
+}
+
+.btn {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid rgba(30, 64, 175, 0.7);
+    padding: 0.45rem 0.6rem;
+    text-align: left;
+}
+
+.data-table th {
+    background: #e5e7eb;
+    color: var(--text-main);
+}
+
+.inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.nav-links .btn-logout {
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    color: #dc2626;
+    margin-left: 0.5rem;
+}
+
+.nav-links .btn-logout:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+    }
+
+    .auth-container {
+        margin-top: 3rem;
+    }
+}
